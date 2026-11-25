@@ -164,6 +164,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const CTA_LINK = "https://open.kakao.com/o/gPjVAOXf";
 export const CTA_LABEL = "오카방 참여하기";
 
-/** GNB 우측 끝 가입하기 메뉴 — 허들링 클럽 4기 대기 신청 폼으로 새 탭 이동 */
-export const SIGNUP_LINK = "https://tally.so/r/aQVM9q";
+/** GNB 우측 끝 가입하기 메뉴 — 허들링 클럽 4기 모집 페이지(UTM)로 새 탭 이동 */
+export const SIGNUP_LINK =
+  "https://www.huddling.club/shop_view?idx=15&utm_source=huddling_ai&utm_medium=website&utm_campaign=huddling_4th&utm_content=shop_idx15";
 export const SIGNUP_LABEL = "가입하기";
