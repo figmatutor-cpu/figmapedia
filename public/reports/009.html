@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>AI Report 9호 — AI가 브랜드 소개 모션 잘 만들게 하려면?</title>
+    <style>
+      /* 소식지 본문은 iframe 문서라 부모 페이지(next/font)의 Pretendard를
+         상속받지 못한다. 같은 오리진의 폰트 파일을 직접 등록한다. */
+      @font-face {
+        font-family: "Pretendard Variable";
+        font-weight: 45 920;
+        font-style: normal;
+        font-display: swap;
+        src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+      }
+      body {
+        width: 100%;
+        margin: 0;
+      }
+      @media only screen and (max-width: 640px) {
+        .stb-left-cell,
+        .stb-right-cell {
+          max-width: 100% !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        .stb-half {
+          display: block !important;
+          width: 100% !important;
+        }
+        img.stb-justify {
+          width: 100% !important;
+        }
+      }
+      html,
+      body {
+        background: #050510;
+      }
+      /* 모바일 전용 / 데스크탑 전용 줄바꿈 */
+      .m-br {
+        display: none;
+      }
+      @media only screen and (max-width: 640px) {
+        .m-br {
+          display: inline;
+        }
+        .d-br {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body style="width: 100%; margin: 0px">
+    <div
+      id="report-root"
+      style="width: 100%; padding: 40px 0; margin: 0px auto; display: block"
+    >
+      <table
+        class="stb-container"
+        cellpadding="0"
+        cellspacing="0"
+        border="0"
+        align="center"
+        style="
+          margin: 0px auto;
+          width: 94%;
+          max-width: 630px;
+          background: #050510;
+          box-sizing: border-box;
+        "
+      >
+        <tbody>
+          <tr>
+            <td
+              style="
+                width: 100%;
+                max-width: 630px;
+                margin: 0 auto;
+                padding: 0;
+                background: #050510;
+              "
+            >
+              <!-- ============ 인트로 ============ -->
+              <table
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="max-width: 630px"
+              >
+                <tbody>
+                  <tr>
+                    <td style="height: 35px; line-height: 35px; font-size: 0">
+                      &nbsp;
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="center" style="padding: 0 25px">
+                      <img
+                        src="https://img2.stibee.com/447006_3535457_1786292322774113437.png"
+                        width="146"
+                        alt=""
+                        style="
+                          width: 146px;
+                          max-width: 100%;
+                          height: auto;
+                          display: inline;
+                          vertical-align: bottom;
+                          border: 0;
+                        "
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      align="center"
+                      style="
+                        padding: 5px 15px;
+                        font-family:
+                          &quot;Apple SD Gothic Neo&quot;, AppleSDGothic,
+                          &quot;Malgun Gothic&quot;, dotum, arial, sans-serif;
+                        font-size: 16px;
+                        line-height: 1.7;
+                        color: #e8e8ee;
+                      "
+                    >
+                      <span style="font-weight: bold"
+                        >혼자였다면 며칠을 헤맸을 문제들.</span
+                      ><br />
+                      <span style="font-weight: bold"
+                        >우리가 함께 만든
+                        <span style="color: #7aa2ff">허들링</span>을
+                        공유합니다</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      align="center"
+                      style="
+                        padding: 5px 15px;
+                        font-family:
+                          &quot;Apple SD Gothic Neo&quot;, AppleSDGothic,
+                          &quot;Malgun Gothic&quot;, dotum, arial, sans-serif;
+                        line-height: 1.7;
+                      "
+                    >
+                      <span style="font-size: 14px; color: #a1a1ad"
+                        >먼저 뛰어든 First Penguin의 경험이
+                        <br class="m-br" />다음 사람의 성장으로 이어진 한 주를
+                        모았습니다.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="height: 35px; line-height: 35px; font-size: 0">
+                      &nbsp;
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 5px 15px">
+                      <div
+                        style="
+                          border-top: 1px solid #2f2f3d;
+                          height: 0;
+                          font-size: 0;
+                          line-height: 0;
+                        "
+                      >
+                        &nbsp;
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="height: 40px; line-height: 40px; font-size: 0">
+                      &nbsp;
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+
+
+
+              <!-- ============ Cycle Live ============ -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 15px 15px; font-family: &quot;Apple SD Gothic Neo&quot;, AppleSDGothic, &quot;Malgun Gothic&quot;, dotum, arial, sans-serif; line-height: 1.7">
+                      <div><span style="font-size: 16px; color: #7aa2ff; font-weight: bold">Cycle Live</span></div>
+                      <div><span style="font-size: 26px; color: #ffffff; font-weight: bold">사이클 라이브</span></div>
+                      <div><span style="font-size: 14px; color: #a1a1ad">이번 허들링 클럽 사이클에서는 <br class="m-br" />AI로 내 브랜드의 스타일을 지키면서</span></div>
+                      <div><span style="font-size: 14px; color: #a1a1ad">일관된 영상을 만들 수 있는 <br class="m-br" />방법에 대해 배웠습니다!</span></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 15px 15px 25px 15px; font-size: 0; line-height: 0">
+                      <div style="width: 100%; position: relative; padding-bottom: 56.25%">
+                        <iframe class="embedvideo" style="display: block; position: absolute; width: 100%; height: 100%; background: #000" src="https://www.youtube.com/embed/HlQAV_9RGwM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0 15px">
+                      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; padding: 20px; border-radius: 16px; border: 1px solid #2a2a38; box-sizing: border-box; font-family: &quot;Apple SD Gothic Neo&quot;, AppleSDGothic, &quot;Malgun Gothic&quot;, dotum, arial, sans-serif">
+                        <div style="padding: 2px 6px; border-radius: 6px; background: #33333f; color: #f2f2f7; width: 120px; text-align: center; font-size: 14px; font-weight: 600; line-height: 150%">영상 하이라이트 요약</div>
+                        <div style="font-size: 14px; font-weight: 400; line-height: 150%; color: #e8e8ee">
+                          디자인·비디오·모션 MD 3종 기준 문서로 모션을 수치로 규칙화하고, 역할별 에이전트가 순서대로 작업해 &quot;기획 승인 → 스냅보드 검토 → 영상 제작&quot; 순서로 일관된 모션을 뽑아내는 모션 하네스를 함께 제작하고 아웃풋을 만드는 법을 다룹니다.<br /><br />- <span style="font-weight: bold">모션 디자인 시스템</span>: 글자 간격·컴포넌트 같은 정적 요소에 지속 시간·텐션감 같은 움직임을 더해서, 누가 봐도 우리 서비스 느낌이 나는 리듬을 규칙으로 정한 것<br />- <span style="font-weight: bold">값으로 판정하기</span>: &quot;부드럽게&quot;, &quot;빠르게&quot; 같은 말 대신 이지 아웃, 듀레이션 몇 초처럼 수치로 정의해야 AI가 판단하고 퀄리티를 유지할 수 있음<br />- <span style="font-weight: bold">기준 문서 3종</span>: 디자인 MD(컬러·글자), 비디오 MD(룩·배경·폰트·프레임), 모션 MD(속도·곡선·패턴)<br />- <span style="font-weight: bold">에이전트 역할 분리</span>: 아트디렉터는 레퍼런스를 해석하고, 디렉터는 장면을 기획하고, 빌더는 제작하고, 크리틱은 검증하는 식으로 서브 에이전트가 단계를 나눠 작업 진행<br />- <span style="font-weight: bold">스냅보드 승인 프로세스</span>: 기획 승인 → 스냅보드(스토리보드) 검토 → 영상 제작 순서로 진행해서, 수정하기 어렵고 토큰이 많이 드는 영상 단계 전에 미리 바로잡을 수 있음
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                  <tr>
+                    <td style="padding: 5px 15px">
+                      <div style="border-top: 1px solid #2f2f3d; height: 0; font-size: 0; line-height: 0">&nbsp;</div>
+                    </td>
+                  </tr>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                </tbody>
+              </table>
+
+              <!-- ============ Huddling LAB ============ -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 15px 15px; font-family: &quot;Apple SD Gothic Neo&quot;, AppleSDGothic, &quot;Malgun Gothic&quot;, dotum, arial, sans-serif; line-height: 1.7">
+                      <div><span style="font-size: 16px; color: #7aa2ff; font-weight: bold">Huddling LAB</span></div>
+                      <div><span style="font-size: 26px; color: #ffffff; font-weight: bold">실험 결과 리포트</span></div>
+                      <div><span style="font-size: 14px; color: #a1a1ad">사이클 라이브를 통해 주어진 <br class="m-br" />실험의 결과물 일부를 소개합니다.</span></div>
+                      <div><span style="font-size: 14px; color: #a1a1ad">실험 주제 : <span style="font-weight: bold">나만의 모션 하네스 만들고 <br class="m-br" />직접 만든 모션 영상 제출하기</span></span></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 실험 카드 2x2 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse; background: #050510">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 0">
+                      <div style="width: 100%; max-width: 616px; margin: 0 auto; font-size: 0; text-align: center">
+
+
+                        <!-- 실험 1 -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                              <tbody>
+                                <tr>
+                                  <td style="padding: 0">
+                                    <div style="width: 100%; height: 186px; background-color: #1a1a26; border-radius: 12px 12px 0 0; overflow: hidden"><video src="/reports/img/009-lab1.mp4" poster="/reports/img/009-lab1.jpg" aria-label="명함 생성기 소개 모션 | 1기 송신영" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td style="padding: 20px 16px">
+                                    <div style="font-size: 15px; font-weight: 700; line-height: 1.5; color: #e8e8ee; word-break: break-word">명함 생성기 소개 모션 | 1기 송신영</div>
+                                    <div style="margin-top: 12px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">실무에 직접 사용했던 명함 생성기 프로덕트의 소개 영상을 모션 하네스를 활용해 제작</div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+
+
+                        <!-- 실험 2 -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                              <tbody>
+                                <tr>
+                                  <td style="padding: 0">
+                                    <div style="width: 100%; height: 186px; background-color: #1a1a26; border-radius: 12px 12px 0 0; overflow: hidden"><video src="/reports/img/009-lab2.mp4" poster="/reports/img/009-lab2.jpg" aria-label="허들링 클럽 소개 모션 | 2기 이소연" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td style="padding: 20px 16px">
+                                    <div style="font-size: 15px; font-weight: 700; line-height: 1.5; color: #e8e8ee; word-break: break-word">허들링 클럽 소개 모션 | 2기 이소연</div>
+                                    <div style="margin-top: 12px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">허들링 클럽을 소개하는 타이포 모션 영상을 하네스를 활용해 3가지 버전으로 제작</div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+
+
+                        <!-- 실험 3 -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                              <tbody>
+                                <tr>
+                                  <td style="padding: 0">
+                                    <div style="width: 100%; height: 186px; background-color: #1a1a26; border-radius: 12px 12px 0 0; overflow: hidden"><video src="/reports/img/009-lab3.mp4" poster="/reports/img/009-lab3.jpg" aria-label="프로덕트 빌더 소개 모션 | 2기 황동환" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td style="padding: 20px 16px">
+                                    <div style="font-size: 15px; font-weight: 700; line-height: 1.5; color: #e8e8ee; word-break: break-word">프로덕트 빌더 소개 모션 | 2기 황동환</div>
+                                    <div style="margin-top: 12px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">포트폴리오에 활용되기 좋은 툴 및 작업 소개 모션을 하네스를 활용해서 제작</div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+
+
+                        <!-- 실험 4 -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                              <tbody>
+                                <tr>
+                                  <td style="padding: 0">
+                                    <div style="width: 100%; height: 186px; background-color: #1a1a26; border-radius: 12px 12px 0 0; overflow: hidden"><video src="/reports/img/009-lab4.mp4" poster="/reports/img/009-lab4.jpg" aria-label="디자이너 고민 공감 모션 | 2기 노윤서" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td style="padding: 20px 16px">
+                                    <div style="font-size: 15px; font-weight: 700; line-height: 1.5; color: #e8e8ee; word-break: break-word">디자이너 고민 공감 모션 | 2기 노윤서</div>
+                                    <div style="margin-top: 12px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">디자이너라면 모두 공감할 주제를 역동적인 타이포와 컬러 대비로 구현한 모션 영상</div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+
+
+
+
+
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 15px; font-family: &quot;Apple SD Gothic Neo&quot;, AppleSDGothic, &quot;Malgun Gothic&quot;, dotum, arial, sans-serif; font-size: 16px; line-height: 1.7; color: #e8e8ee">
+                      <div><span style="font-size: 14px; color: #a1a1ad">해당 실험 결과는 허들링 클럽 멤버십에서 나온 <br class="m-br" /><span style="font-weight: bold; color: #7aa2ff">620개의 실험 결과</span> 중 일부입니다.</span></div>
+                      <div><span style="font-size: 14px; color: #a1a1ad">모든 결과물은 허들링 클럽 <br class="m-br" />멤버십 가입자에게 공개됩니다!</span></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 15px 15px">
+                      <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin: 0 auto; border-collapse: separate; border-radius: 10px; border: 3px solid #0058e0; background: #0058e0">
+                        <tbody>
+                          <tr>
+                            <td align="center" valign="top" style="background: #0058e0; border-radius: 10px; padding: 0">
+                              <a href="https://huddling-5th-waitlist.vercel.app/" target="_blank" style="font-size: 16px; display: inline-block; color: #ffffff; text-decoration: none; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif; text-align: center; padding: 19px 20px; box-sizing: border-box; line-height: 1"><b>허들링 클럽 5기 오픈 알림 받기</b></a>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                  <tr>
+                    <td style="padding: 5px 15px">
+                      <div style="border-top: 1px solid #2f2f3d; height: 0; font-size: 0; line-height: 0">&nbsp;</div>
+                    </td>
+                  </tr>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                </tbody>
+              </table>
+
+              <!-- ============ Upcoming Event ============ -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 15px 15px; font-family: &quot;Apple SD Gothic Neo&quot;, AppleSDGothic, &quot;Malgun Gothic&quot;, dotum, arial, sans-serif; line-height: 1.7">
+                      <div><span style="font-size: 16px; color: #7aa2ff; font-weight: bold">Upcoming Event</span></div>
+                      <div><span style="font-size: 26px; color: #ffffff; font-weight: bold">다가오는 이벤트 소식</span></div>
+                      <div><span style="font-size: 14px; color: #a1a1ad">다가오는 허들링 클럽의 <br class="m-br" />이벤트 및 라이브 일정을 소개합니다.</span></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 이벤트 카드 (이미지 | 내용) -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse; background: #050510">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 0">
+                      <div style="width: 100%; max-width: 630px; margin: 0 auto; font-size: 0; text-align: center">
+                        <div style="display: inline-block; width: 315px; max-width: 100%; vertical-align: middle; font-size: 0; text-align: left">
+                          <div style="padding: 15px">
+                            <img src="https://img2.stibee.com/447006_3729680_1795992686239052112.png" width="285" alt="허들링 클럽 4기 온보딩 세션" style="display: block; width: 100%; max-width: 100%; height: auto; border: 0; border-radius: 12px" />
+                          </div>
+                        </div>
+                        <div style="display: inline-block; width: 315px; max-width: 100%; vertical-align: middle; font-size: 0; text-align: left">
+                          <div style="padding: 15px; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif; line-height: 1.7; word-break: break-word">
+                            <div style="font-size: 20px; font-weight: 700; color: #ffffff; line-height: 1.5">허들링 클럽 4기 온보딩 세션</div>
+                            <div style="margin-top: 4px; font-size: 14px; font-weight: 400; color: #a1a1ad">4기분들께 허들링 클럽을 소개합니다!</div>
+                            <div style="margin-top: 16px; font-size: 14px; font-weight: 400; color: #e8e8ee">- 일시 : 2026년 12월 01일(화) 20:00<br />- 온라인 Zoom 라이브</div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 이벤트 카드 (이미지 | 내용) -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse; background: #050510">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 0">
+                      <div style="width: 100%; max-width: 630px; margin: 0 auto; font-size: 0; text-align: center">
+                        <div style="display: inline-block; width: 315px; max-width: 100%; vertical-align: middle; font-size: 0; text-align: left">
+                          <div style="padding: 15px">
+                            <img src="https://img2.stibee.com/447006_3729680_1795992690042372370.png" width="285" alt="6차 사이클 라이브 1주차 — 나만의 MVP 만들고 홍보하기" style="display: block; width: 100%; max-width: 100%; height: auto; border: 0; border-radius: 12px" />
+                          </div>
+                        </div>
+                        <div style="display: inline-block; width: 315px; max-width: 100%; vertical-align: middle; font-size: 0; text-align: left">
+                          <div style="padding: 15px; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif; line-height: 1.7; word-break: break-word">
+                            <div style="font-size: 20px; font-weight: 700; color: #ffffff; line-height: 1.5">[6차 사이클 라이브-1주차]<br />나만의 MVP 만들고 홍보하기</div>
+                            <div style="margin-top: 16px; font-size: 14px; font-weight: 400; color: #e8e8ee">- 일시 : 2026년 12월 01일(화) 20:30<br />- 온라인 Zoom 라이브</div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 15px; font-family: &quot;Apple SD Gothic Neo&quot;, AppleSDGothic, &quot;Malgun Gothic&quot;, dotum, arial, sans-serif; font-size: 16px; line-height: 1.7; color: #e8e8ee">
+                      <div><span style="font-size: 14px; color: #a1a1ad">허들링 클럽에 합류해서 <br class="m-br" />다양한 이벤트와 라이브에 참여해보세요!</span></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 15px 15px">
+                      <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin: 0 auto; border-collapse: separate; border-radius: 10px; border: 3px solid #0058e0; background: #0058e0">
+                        <tbody>
+                          <tr>
+                            <td align="center" valign="top" style="background: #0058e0; border-radius: 10px; padding: 0">
+                              <a href="https://huddling-5th-waitlist.vercel.app/" target="_blank" style="font-size: 16px; display: inline-block; color: #ffffff; text-decoration: none; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif; text-align: center; padding: 19px 20px; box-sizing: border-box; line-height: 1"><b>허들링 클럽 5기 오픈 알림 받기</b></a>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                  <tr>
+                    <td style="padding: 5px 15px">
+                      <div style="border-top: 1px solid #2f2f3d; height: 0; font-size: 0; line-height: 0">&nbsp;</div>
+                    </td>
+                  </tr>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                </tbody>
+              </table>
+
+              <!-- ============ AI News ============ -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 15px 15px; font-family: &quot;Apple SD Gothic Neo&quot;, AppleSDGothic, &quot;Malgun Gothic&quot;, dotum, arial, sans-serif; line-height: 1.7">
+                      <div><span style="font-size: 16px; color: #7aa2ff; font-weight: bold">AI News</span></div>
+                      <div><span style="font-size: 26px; color: #ffffff; font-weight: bold">AI 핫이슈</span></div>
+                      <div><span style="font-size: 14px; color: #a1a1ad">최근 AI 동향이나 기술, <br class="m-br" />서비스나 플랫폼 업데이트 내용 중<br />실무에 바로 적용할 만한 이슈들만 골라왔어요.</span></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse; background: #050510">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 0">
+                      <div style="width: 100%; max-width: 616px; margin: 0 auto; font-size: 0; text-align: center">
+
+
+
+                        <!-- News 1: Figma 에이전트, FigJam과 Slides에서도 사용 가능 -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <a href="https://www.figma.com/release-notes/?title=figmas-agent-is-now-in-figjam-and-slides" target="_blank" style="display: block; text-decoration: none">
+                              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                                <tbody>
+                                  <tr>
+                                    <td style="padding: 0">
+                                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; height: 186px; border-collapse: collapse; background-color: #1a1a26; background-image: url(&quot;https://help.figma.com/hc/article_attachments/45098180186391&quot;); background-size: cover; background-position: center center; background-repeat: no-repeat; border-radius: 12px 12px 0 0">
+                                        <tbody>
+                                          <tr>
+                                            <td valign="top" style="padding: 16px 16px 0 16px">
+                                              <span style="display: inline-block; padding: 2px 6px; border-radius: 6px; background: #1b2440; font-size: 14px; font-weight: 600; line-height: 21px; color: #7aa2ff; white-space: nowrap">Figma</span>
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td valign="bottom" height="122" style="height: 122px; padding: 10px 16px 20px 16px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.88) 100%)">
+                                              <div style="font-size: 12px; font-weight: 400; line-height: 18px; color: #ffffff">2026.11.23</div>
+                                              <div style="margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 21px; color: #ffffff; word-break: break-word">Figma 에이전트, FigJam과 Slides에서도 사용 가능</div>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td style="padding: 8px 16px 20px 16px">
+                                      <div style="font-size: 14px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">Figma 에이전트를 FigJam 보드와 Figma Slides에서도 쓸 수 있게 됐습니다. 유료 요금제 사용자는 바로 사용이 가능하고, 커넥터와 파일 첨부도 모두 지원합니다.</div>
+                                      <div style="margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: #1b1b26">
+                                        <div style="font-size: 13px; font-weight: 600; line-height: 1.5; color: #e8e8ee">이 기술 이렇게 사용해보세요!</div>
+                                        <div style="margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #e8e8ee; word-break: break-word">회의 정리 문서를 만드셔야 하는 분은 회의 메모나 PDF를 첨부해 FigJam 보드나 덱 초안을 바로 만들어 달라고 요청해 보세요!</div>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </a>
+                          </div>
+                        </div>
+
+
+                        <!-- News 2: Claude 아티팩트를 Mac·Windows 앱으로 사용하기 -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <a href="https://claude.com/ko/resources/articles/install-as-app" target="_blank" style="display: block; text-decoration: none">
+                              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                                <tbody>
+                                  <tr>
+                                    <td style="padding: 0">
+                                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; height: 186px; border-collapse: collapse; background-color: #1a1a26; background-image: url(&quot;https://i.ytimg.com/vi_webp/vBDP--QD_Og/maxresdefault.webp&quot;); background-size: cover; background-position: center center; background-repeat: no-repeat; border-radius: 12px 12px 0 0">
+                                        <tbody>
+                                          <tr>
+                                            <td valign="top" style="padding: 16px 16px 0 16px">
+                                              <span style="display: inline-block; padding: 2px 6px; border-radius: 6px; background: #1b2440; font-size: 14px; font-weight: 600; line-height: 21px; color: #7aa2ff; white-space: nowrap">Anthropic</span>
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td valign="bottom" height="122" style="height: 122px; padding: 10px 16px 20px 16px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.88) 100%)">
+                                              <div style="font-size: 12px; font-weight: 400; line-height: 18px; color: #ffffff">2026.11.23</div>
+                                              <div style="margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 21px; color: #ffffff; word-break: break-word">Claude 아티팩트를 Mac·Windows 앱으로 사용하기</div>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td style="padding: 8px 16px 20px 16px">
+                                      <div style="font-size: 14px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">Claude 아티팩트를 데스크톱 앱으로 설치하는 기능이 베타로 나왔습니다. 모든 요금제의 Mac·Windows 앱에서 쓸 수 있고, Enterprise는 관리자가 켜야 쓸 수 있습니다.</div>
+                                      <div style="margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: #1b1b26">
+                                        <div style="font-size: 13px; font-weight: 600; line-height: 1.5; color: #e8e8ee">이 기술 이렇게 사용해보세요!</div>
+                                        <div style="margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #e8e8ee; word-break: break-word">자주 사용하는 아티팩트가 있다면 매번 아티팩트 리스트에서 찾지 말고 바탕화면에 앱으로 두고 사용해 보세요!</div>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </a>
+                          </div>
+                        </div>
+
+
+                        <!-- News 3: 앤트로픽 클로드 십(Claude Ship) 출시 -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <a href="https://code.claude.com/docs/en/claude-ship" target="_blank" style="display: block; text-decoration: none">
+                              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                                <tbody>
+                                  <tr>
+                                    <td style="padding: 0">
+                                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; height: 186px; border-collapse: collapse; background-color: #1a1a26; background-image: url(&quot;https://mintcdn.com/claude-code/sMH7RDpTvyWlAkrg/images/claude-ship-overview.svg?w=2500&amp;fit=max&amp;auto=format&amp;n=sMH7RDpTvyWlAkrg&amp;q=85&amp;s=b9990d6325d03c6f8ae2023af24e5d54&quot;); background-size: cover; background-position: center center; background-repeat: no-repeat; border-radius: 12px 12px 0 0">
+                                        <tbody>
+                                          <tr>
+                                            <td valign="top" style="padding: 16px 16px 0 16px">
+                                              <span style="display: inline-block; padding: 2px 6px; border-radius: 6px; background: #1b2440; font-size: 14px; font-weight: 600; line-height: 21px; color: #7aa2ff; white-space: nowrap">Anthropic</span>
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td valign="bottom" height="122" style="height: 122px; padding: 10px 16px 20px 16px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.88) 100%)">
+                                              <div style="font-size: 12px; font-weight: 400; line-height: 18px; color: #ffffff">2026.11.23</div>
+                                              <div style="margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 21px; color: #ffffff; word-break: break-word">앤트로픽 클로드 십(Claude Ship) 출시</div>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td style="padding: 8px 16px 20px 16px">
+                                      <div style="font-size: 14px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">앤트로픽이 23일 Claude Ship을 출시했습니다. Claude Ship은 GitHub PR을 리뷰하고, 고치고, 승인 여부까지 판단하는 에이전트 3종 묶음입니다.</div>
+                                      <div style="margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: #1b1b26">
+                                        <div style="font-size: 13px; font-weight: 600; line-height: 1.5; color: #e8e8ee">이 기술 이렇게 사용해보세요!</div>
+                                        <div style="margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #e8e8ee; word-break: break-word">코드 리뷰부터 병합 충돌 방지까지 기능이 들어있습니다. Claude Code로 /ship을 실행해 리뷰와 수정을 먼저 받아보세요!</div>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </a>
+                          </div>
+                        </div>
+
+
+                        <!-- News 4: Gemini Omni 1.2 in Google Flow -->
+                        <div style="display: inline-block; width: 308px; max-width: 100%; vertical-align: top; font-size: 0; text-align: left">
+                          <div style="padding: 0 4px 24px 4px">
+                            <a href="https://x.com/FlowbyGoogle/status/2124960667748737313" target="_blank" style="display: block; text-decoration: none">
+                              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border: 1px solid #2a2a38; border-radius: 12px; background: #14141f; text-align: left; font-family: &quot;Pretendard Variable&quot;, Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif">
+                                <tbody>
+                                  <tr>
+                                    <td style="padding: 0">
+                                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; height: 186px; border-collapse: collapse; background-color: #1a1a26; background-image: url(&quot;https://pbs.twimg.com/media/HX1dOyWXEAEBFbS?format=jpg&amp;name=medium&quot;); background-size: cover; background-position: center center; background-repeat: no-repeat; border-radius: 12px 12px 0 0">
+                                        <tbody>
+                                          <tr>
+                                            <td valign="top" style="padding: 16px 16px 0 16px">
+                                              <span style="display: inline-block; padding: 2px 6px; border-radius: 6px; background: #1b2440; font-size: 14px; font-weight: 600; line-height: 21px; color: #7aa2ff; white-space: nowrap">Google</span>
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td valign="bottom" height="122" style="height: 122px; padding: 10px 16px 20px 16px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.88) 100%)">
+                                              <div style="font-size: 12px; font-weight: 400; line-height: 18px; color: #ffffff">2026.11.24</div>
+                                              <div style="margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 21px; color: #ffffff; word-break: break-word">Gemini Omni 1.2 in Google Flow</div>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td style="padding: 8px 16px 20px 16px">
+                                      <div style="font-size: 14px; font-weight: 400; line-height: 1.6; color: #a1a1ad; word-break: break-word">Google Flow의 Gemini Omni Flash 1.2가 장면 일관성과 립싱크 품질을 높였습니다. 한 번에 최대 15초 영상을 만들 수 있습니다.</div>
+                                      <div style="margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: #1b1b26">
+                                        <div style="font-size: 13px; font-weight: 600; line-height: 1.5; color: #e8e8ee">이 기술 이렇게 사용해보세요!</div>
+                                        <div style="margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #e8e8ee; word-break: break-word">15초 영상을 360p와 720p로 뽑을 수 있습니다. 360p로 초안 만들어서 고른 것만 720p로 추출해 토큰을 아껴보세요.</div>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </a>
+                          </div>
+                        </div>
+
+
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 630px">
+                <tbody>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                  <tr>
+                    <td style="padding: 5px 15px">
+                      <div style="border-top: 1px solid #2f2f3d; height: 0; font-size: 0; line-height: 0">&nbsp;</div>
+                    </td>
+                  </tr>
+                  <tr><td style="height: 40px; line-height: 40px; font-size: 0">&nbsp;</td></tr>
+                </tbody>
+              </table>
+
+              <!-- ============ Get Involved ============ -->
+              <table
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="max-width: 630px"
+              >
+                <tbody>
+                  <tr>
+                    <td
+                      align="center"
+                      style="
+                        padding: 5px 15px 15px 15px;
+                        font-family:
+                          &quot;Apple SD Gothic Neo&quot;, AppleSDGothic,
+                          &quot;Malgun Gothic&quot;, dotum, arial, sans-serif;
+                        line-height: 1.7;
+                      "
+                    >
+                      <div>
+                        <span
+                          style="
+                            font-size: 16px;
+                            color: #7aa2ff;
+                            font-weight: bold;
+                          "
+                          >Get Involved</span
+                        >
+                      </div>
+                      <div>
+                        <span
+                          style="
+                            font-size: 26px;
+                            color: #ffffff;
+                            font-weight: bold;
+                          "
+                          >저희와 함께 성장하실래요?</span
+                        >
+                      </div>
+                      <div>
+                        <span style="font-size: 14px; color: #a1a1ad"
+                          >검증된 경험을 배우고 공유하며<br />순환하는 허들링
+                          클럽에서 함께 성장해봐요.</span
+                        >
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 15px 15px">
+                      <table
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                        align="center"
+                        style="
+                          margin: 0 auto;
+                          border-collapse: separate;
+                          border-radius: 10px;
+                          border: 1px solid #0058e0;
+                          background: #0058e0;
+                          width: 100%;
+                          max-width: 320px;
+                          box-sizing: border-box;
+                        "
+                      >
+                        <tbody>
+                          <tr>
+                            <td
+                              align="center"
+                              valign="top"
+                              style="
+                                background: #0058e0;
+                                border-radius: 10px;
+                                padding: 0;
+                              "
+                            >
+                              <a
+                                href="https://huddling-5th-waitlist.vercel.app/"
+                                target="_blank"
+                                style="
+                                  font-size: 16px;
+                                  display: block;
+                                  color: #ffffff;
+                                  text-decoration: none;
+                                  font-family:
+                                    &quot;Pretendard Variable&quot;,
+                                    Pretendard,
+                                    -apple-system,
+                                    &quot;Apple SD Gothic Neo&quot;,
+                                    &quot;Malgun Gothic&quot;,
+                                    sans-serif;
+                                  text-align: center;
+                                  padding: 19px 20px;
+                                  box-sizing: border-box;
+                                  line-height: 1;
+                                "
+                                ><b>허들링 클럽 5기 오픈 알림 받기</b></a
+                              >
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td align="center" style="padding: 5px 15px 0 15px">
+                      <table
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                        align="center"
+                        style="
+                          margin: 0 auto;
+                          border-collapse: separate;
+                          border-radius: 10px;
+                          border: 1px solid #0058e0;
+                          width: 100%;
+                          max-width: 320px;
+                          box-sizing: border-box;
+                        "
+                      >
+                        <tbody>
+                          <tr>
+                            <td
+                              align="center"
+                              valign="top"
+                              style="border-radius: 10px; padding: 0"
+                            >
+                              <a
+                                href="https://open.kakao.com/o/gPjVAOXf"
+                                target="_blank"
+                                style="
+                                  font-size: 16px;
+                                  display: block;
+                                  color: #0058e0;
+                                  text-decoration: none;
+                                  font-family:
+                                    &quot;Pretendard Variable&quot;,
+                                    Pretendard,
+                                    -apple-system,
+                                    &quot;Apple SD Gothic Neo&quot;,
+                                    &quot;Malgun Gothic&quot;,
+                                    sans-serif;
+                                  text-align: center;
+                                  padding: 19px 20px;
+                                  box-sizing: border-box;
+                                  line-height: 1;
+                                "
+                                ><b>허들링 클럽 오픈카톡방 합류하기</b></a
+                              >
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td
+                      align="center"
+                      style="
+                        padding: 20px 15px 15px 15px;
+                        font-family:
+                          &quot;Apple SD Gothic Neo&quot;, AppleSDGothic,
+                          &quot;Malgun Gothic&quot;, dotum, arial, sans-serif;
+                        line-height: 1.7;
+                      "
+                    >
+                      <span style="font-size: 12px; color: #8b8b98"
+                        >오픈카톡방 비밀번호 : figma</span
+                      >
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td style="height: 50px; line-height: 50px; font-size: 0">
+                      &nbsp;
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      // 실험 카드 이미지 확대 팝업.
+      // 이 문서는 iframe 안에서 렌더되고, iframe 자체 높이가 콘텐츠 전체
+      // 높이로 늘어나 있어(height 핸드셰이크 참고) iframe 내부에서는
+      // position:fixed로 브라우저 화면 기준 오버레이를 만들 수 없다.
+      // 그래서 팝업은 부모(ReportEmbed.tsx)에 postMessage로 요청하고,
+      // 실제 모달은 부모 페이지가 렌더링한다.
+      (function () {
+        window.reportOpenLightbox = function (src, alt) {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage(
+                { type: "huddling-report:lightbox", src: src, alt: alt || "" },
+                "*",
+              );
+              return;
+            }
+          } catch (e) {}
+          // iframe이 아닌 곳에서 이 문서를 직접 연 경우(standalone) 대비.
+          window.open(src, "_blank");
+        };
+      })();
+    </script>
+
+    <script>
+      // ReportEmbed.tsx가 기다리는 높이 핸드셰이크.
+      // 이게 없으면 iframe이 100vh 고정 + 내부 스크롤이 된다.
+      (function () {
+        var last = 0;
+        // scrollHeight 는 뷰포트보다 작아지지 않아 래칫이 생긴다. 콘텐츠 루트를 직접 잰다.
+        var root = document.getElementById("report-root");
+        function send() {
+          var h = Math.ceil(root.getBoundingClientRect().height);
+          if (h === last) return;
+          last = h;
+          parent.postMessage(
+            { type: "huddling-report:height", height: h },
+            "*",
+          );
+        }
+        window.addEventListener("load", send);
+        window.addEventListener("resize", send);
+        if (window.ResizeObserver) new ResizeObserver(send).observe(root);
+        setTimeout(send, 200);
+        setTimeout(send, 1000);
+        setTimeout(send, 2500); // 원격 이미지 로드 후
+      })();
+    </script>
+  </body>
+</html>
+
