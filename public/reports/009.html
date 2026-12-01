@@ -54,7 +54,8 @@
       }
       /* 실험 카드: 클릭 가능함을 알리는 호버/포커스 효과.
          터치 기기는 hover가 붙어 남지 않도록 (hover: hover)로 한정한다. */
-      .lab-card {
+      .lab-card,
+      .news-card {
         transition:
           transform 0.2s ease,
           border-color 0.2s ease,
@@ -102,12 +103,17 @@
         display: inline-block;
         transition: transform 0.2s ease;
       }
-      .lab-card:focus-visible {
+      a:focus-visible {
+        outline: none;
+      }
+      .lab-card:focus-visible,
+      a:focus-visible > .news-card {
         border-color: #7aa2ff !important;
         box-shadow: 0 0 0 2px rgba(122, 162, 255, 0.6);
       }
       @media (hover: hover) {
-        .lab-card:hover {
+        .lab-card:hover,
+        .news-card:hover {
           transform: translateY(-4px);
           border-color: #7aa2ff !important;
         }
@@ -126,12 +132,14 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
+        .news-card,
         .lab-card,
         .lab-media video,
         .lab-media::after,
         .lab-arrow {
           transition: none;
         }
+        .news-card:hover,
         .lab-card:hover,
         .lab-card:hover .lab-media video {
           transform: none;
@@ -1643,7 +1651,7 @@
                               target="_blank"
                               style="display: block; text-decoration: none"
                             >
-                              <table
+                              <table class="news-card"
                                 role="presentation"
                                 width="100%"
                                 cellpadding="0"
@@ -1827,7 +1835,7 @@
                               target="_blank"
                               style="display: block; text-decoration: none"
                             >
-                              <table
+                              <table class="news-card"
                                 role="presentation"
                                 width="100%"
                                 cellpadding="0"
@@ -2011,7 +2019,7 @@
                               target="_blank"
                               style="display: block; text-decoration: none"
                             >
-                              <table
+                              <table class="news-card"
                                 role="presentation"
                                 width="100%"
                                 cellpadding="0"
@@ -2131,10 +2139,7 @@
                                           word-break: break-word;
                                         "
                                       >
-                                        앤트로픽이 23일 Claude Ship을
-                                        출시했습니다. Claude Ship은 GitHub PR을
-                                        리뷰하고, 고치고, 승인 여부까지 판단하는
-                                        에이전트 3종 묶음입니다.
+                                        앤트로픽이 23일 출시한 Claude Ship은 에이전트 3종 묶음으로 GitHub PR을 리뷰하고, 고치고, 승인 여부까지 판단해줍니다.
                                       </div>
                                       <div
                                         style="
@@ -2195,7 +2200,7 @@
                               target="_blank"
                               style="display: block; text-decoration: none"
                             >
-                              <table
+                              <table class="news-card"
                                 role="presentation"
                                 width="100%"
                                 cellpadding="0"
