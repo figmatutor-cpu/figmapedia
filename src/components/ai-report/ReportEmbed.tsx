@@ -12,8 +12,30 @@ interface ReportEmbedProps {
 
 /** 리포트 앱이 보내는 높이 메시지 타입 */
 const HEIGHT_MESSAGE_TYPE = "huddling-report:height";
-/** 리포트 앱이 보내는 이미지 확대 팝업 요청 메시지 타입 */
+/** 리포트 앱이 보내는 확대 팝업(이미지/영상) 요청 메시지 타입 */
 const LIGHTBOX_MESSAGE_TYPE = "huddling-report:lightbox";
+
+/** 팝업에 실리는 본문 글의 최대 길이. 비정상적으로 큰 메시지 방어 */
+const LIGHTBOX_BODY_MAX = 5000;
+
+/**
+ * 확대 팝업 상태.
+ * - image: 이미지만 크게 (기존 실험 카드)
+ * - video: 영상을 크게 + 선택적으로 제목/제작자/본문 (9호~ 모션 실험 카드)
+ */
+interface LightboxState {
+  kind: "image" | "video";
+  src: string;
+  alt: string;
+  poster?: string;
+  title?: string;
+  author?: string;
+  body?: string;
+}
+
+function readString(value: unknown, max = 500): string {
+  return typeof value === "string" ? value.slice(0, max) : "";
+}
 
 /**
  * 리포트 본문 iframe.
@@ -28,9 +50,7 @@ const LIGHTBOX_MESSAGE_TYPE = "huddling-report:lightbox";
  */
 export function ReportEmbed({ src, origin, title }: ReportEmbedProps) {
   const [height, setHeight] = useState<number | null>(null);
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(
-    null,
-  );
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   useEffect(() => {
     function handleMessage(event: MessageEvent) {
@@ -53,11 +73,16 @@ export function ReportEmbed({ src, origin, title }: ReportEmbedProps) {
         // 핸드셰이크 참고) 그 안에서는 position:fixed로 브라우저 화면
         // 기준 오버레이를 만들 수 없다. 그래서 팝업은 부모(이 컴포넌트)
         // 가 실제 뷰포트 기준으로 렌더링한다.
-        const nextSrc = typeof data.src === "string" ? data.src : "";
+        const nextSrc = readString(data.src, 2000);
         if (!nextSrc) return;
         setLightbox({
+          kind: data.kind === "video" ? "video" : "image",
           src: nextSrc,
-          alt: typeof data.alt === "string" ? data.alt : "",
+          alt: readString(data.alt),
+          poster: readString(data.poster, 2000) || undefined,
+          title: readString(data.title) || undefined,
+          author: readString(data.author) || undefined,
+          body: readString(data.body, LIGHTBOX_BODY_MAX) || undefined,
         });
       }
     }
@@ -71,6 +96,12 @@ export function ReportEmbed({ src, origin, title }: ReportEmbedProps) {
 
     function handleKeydown(event: KeyboardEvent) {
       if (event.key === "Escape") setLightbox(null);
+    }
+
+    // 카드를 누른 직후에는 포커스가 iframe 안에 있어 부모 문서가 키 입력을
+    // 받지 못한다. 포커스를 부모로 되돌려야 Esc로 닫힌다.
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
     }
 
     document.addEventListener("keydown", handleKeydown);
@@ -99,16 +130,64 @@ export function ReportEmbed({ src, origin, title }: ReportEmbedProps) {
       />
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-6 backdrop-blur-sm"
+          // z-[60]: Navbar·FloatingButton(z-50)보다 위에 떠야 본문이 가려지지 않는다
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-6 backdrop-blur-sm"
           onClick={() => setLightbox(null)}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- 원격 서명 URL, next/image 최적화 대상 아님 */}
-          <img
-            src={lightbox.src}
-            alt={lightbox.alt}
-            onClick={(event) => event.stopPropagation()}
-            className="max-h-full max-w-full rounded-xl shadow-2xl"
-          />
+          {lightbox.kind === "video" ? (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={lightbox.title ?? lightbox.alt}
+              onClick={(event) => event.stopPropagation()}
+              className="max-h-full w-full max-w-4xl overflow-y-auto rounded-xl border border-white/10 bg-modal-bg shadow-2xl"
+            >
+              <video
+                src={lightbox.src}
+                poster={lightbox.poster}
+                aria-label={lightbox.alt}
+                controls
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="block aspect-video w-full bg-black"
+              />
+              {(lightbox.title || lightbox.body) && (
+                <div className="p-6">
+                  {lightbox.author && (
+                    <span className="text-xxs px-2 py-0.5 rounded-full bg-brand-blue/20 text-blue-300 font-medium">
+                      {lightbox.author}
+                    </span>
+                  )}
+                  {lightbox.title && (
+                    <h2 className="mt-2 text-lg font-bold text-white">
+                      {lightbox.title}
+                    </h2>
+                  )}
+                  {lightbox.body
+                    ?.split(/\n{2,}/)
+                    .filter((paragraph) => paragraph.trim())
+                    .map((paragraph, index) => (
+                      <p
+                        key={index}
+                        className="mt-4 text-sm leading-relaxed whitespace-pre-line text-gray-300"
+                      >
+                        {paragraph.trim()}
+                      </p>
+                    ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element -- 원격 서명 URL, next/image 최적화 대상 아님
+            <img
+              src={lightbox.src}
+              alt={lightbox.alt}
+              onClick={(event) => event.stopPropagation()}
+              className="max-h-full max-w-full rounded-xl shadow-2xl"
+            />
+          )}
           <button
             type="button"
             onClick={() => setLightbox(null)}
