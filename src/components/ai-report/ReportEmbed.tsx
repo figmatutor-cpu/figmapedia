@@ -22,6 +22,7 @@ const LIGHTBOX_BODY_MAX = 5000;
  * 확대 팝업 상태.
  * - image: 이미지만 크게 (기존 실험 카드)
  * - video: 영상을 크게 + 선택적으로 제목/제작자/본문 (9호~ 모션 실험 카드)
+ * - image + 제목/본문: 이미지 + 글 + 선택적 외부 링크 버튼 (10호~ 서비스 소개 카드)
  */
 interface LightboxState {
   kind: "image" | "video";
@@ -31,10 +32,55 @@ interface LightboxState {
   title?: string;
   author?: string;
   body?: string;
+  /** 하단 버튼 링크 (https만 허용) */
+  link?: string;
+  linkLabel?: string;
 }
 
 function readString(value: unknown, max = 500): string {
   return typeof value === "string" ? value.slice(0, max) : "";
+}
+
+/** 외부 링크는 https URL만 통과시킨다 (javascript: 등 차단) */
+function readHttpsUrl(value: unknown): string | undefined {
+  const raw = readString(value, 2000);
+  if (!raw) return undefined;
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * 팝업 본문 글: 빈 줄 기준으로 문단을 나눈다.
+ * keepWords: 한글을 어절 단위로 줄바꿈 (10호~ 서비스 소개 팝업)
+ */
+function LightboxBody({
+  body,
+  keepWords = false,
+}: {
+  body?: string;
+  keepWords?: boolean;
+}) {
+  return (
+    <>
+      {body
+        ?.split(/\n{2,}/)
+        .filter((paragraph) => paragraph.trim())
+        .map((paragraph, index) => (
+          <p
+            key={index}
+            className={`mt-4 text-sm leading-relaxed whitespace-pre-line text-gray-300 ${
+              keepWords ? "break-keep" : ""
+            }`}
+          >
+            {paragraph.trim()}
+          </p>
+        ))}
+    </>
+  );
 }
 
 /**
@@ -83,6 +129,8 @@ export function ReportEmbed({ src, origin, title }: ReportEmbedProps) {
           title: readString(data.title) || undefined,
           author: readString(data.author) || undefined,
           body: readString(data.body, LIGHTBOX_BODY_MAX) || undefined,
+          link: readHttpsUrl(data.link),
+          linkLabel: readString(data.linkLabel, 100) || undefined,
         });
       }
     }
@@ -165,19 +213,48 @@ export function ReportEmbed({ src, origin, title }: ReportEmbedProps) {
                       {lightbox.title}
                     </h2>
                   )}
-                  {lightbox.body
-                    ?.split(/\n{2,}/)
-                    .filter((paragraph) => paragraph.trim())
-                    .map((paragraph, index) => (
-                      <p
-                        key={index}
-                        className="mt-4 text-sm leading-relaxed whitespace-pre-line text-gray-300"
-                      >
-                        {paragraph.trim()}
-                      </p>
-                    ))}
+                  <LightboxBody body={lightbox.body} />
                 </div>
               )}
+            </div>
+          ) : lightbox.title || lightbox.body ? (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={lightbox.title ?? lightbox.alt}
+              onClick={(event) => event.stopPropagation()}
+              className="max-h-full w-full max-w-2xl overflow-y-auto rounded-xl border border-white/10 bg-modal-bg shadow-2xl"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- 원격 서명 URL·GIF, next/image 최적화 대상 아님 */}
+              <img
+                src={lightbox.src}
+                alt={lightbox.alt}
+                // 세로로 긴 GIF도 팝업 높이를 다 차지하지 않도록 제한
+                className="block max-h-[55vh] w-full bg-black object-contain"
+              />
+              <div className="p-6">
+                {lightbox.author && (
+                  <span className="text-xxs px-2 py-0.5 rounded-full bg-brand-blue/20 text-blue-300 font-medium">
+                    {lightbox.author}
+                  </span>
+                )}
+                {lightbox.title && (
+                  <h2 className="mt-2 text-lg font-bold text-white">
+                    {lightbox.title}
+                  </h2>
+                )}
+                <LightboxBody body={lightbox.body} keepWords />
+                {lightbox.link && (
+                  <a
+                    href={lightbox.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 flex w-full items-center justify-center rounded-lg bg-brand-blue px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-blue/80"
+                  >
+                    {lightbox.linkLabel ?? "서비스 바로가기"} →
+                  </a>
+                )}
+              </div>
             </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element -- 원격 서명 URL, next/image 최적화 대상 아님
