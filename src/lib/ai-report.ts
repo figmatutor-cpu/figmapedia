@@ -1,11 +1,11 @@
-import { unstable_cache } from "next/cache";
+import reportsJson from "../../public/reports.json";
 
 /**
  * AI 리포트 — 격주 발행 뉴스레터 아카이브
  *
- * 본문은 별도 Next.js 앱(huddlingclub-report)에서 렌더하고 iframe으로 임베드한다.
- * 목록 메타데이터는 그 앱의 `public/reports.json` 하나만 읽는다.
- * 새 호 발행 = 리포트 레포에 reports.json 항목 1개 추가 + push. 이 앱은 수정 불필요.
+ * 본문은 `${AI_REPORT_URL}` + path(예: /reports/010.html)를 iframe으로 임베드한다.
+ * 목록 메타데이터는 이 레포의 `public/reports.json`을 빌드에 포함해 읽는다.
+ * 새 호 발행 = public/reports.json 항목 1개 추가 + 커밋 + 배포.
  */
 
 /** reports.json 한 항목 */
@@ -26,7 +26,7 @@ export interface AiReportIssue {
 }
 
 /**
- * 리포트 앱 origin. 미설정 시 목록은 빈 배열 → 엠티 스테이트.
+ * 리포트 본문 origin. 미설정 시 목록은 빈 배열 → 엠티 스테이트.
  *
  * 서버에서만 읽으므로 NEXT_PUBLIC_ 접두사를 붙이지 않는다.
  * (NEXT_PUBLIC_은 빌드 타임에 인라인돼 값 변경 시 재배포가 필요하다)
@@ -112,44 +112,32 @@ function normalize(raw: unknown): AiReportIssue | null {
 }
 
 /**
- * reports.json을 읽어 발행된 호만 최신순으로 반환.
+ * reports.json을 읽어 정규화된 전체 호를 최신순으로 반환.
  *
- * 리포트 앱 미배포 / reports.json 부재 / 네트워크 오류는 모두 빈 배열로 처리한다.
- * 1호 발행(2026-08-11) 전까지 이 경로로 엠티 스테이트가 노출된다.
+ * 목록은 이 레포의 `public/reports.json`을 빌드 시점에 번들에 포함해 읽는다.
+ * 예전에는 `${AI_REPORT_URL}/reports.json`을 HTTP로 받았는데, AI_REPORT_URL이
+ * 이 사이트 자신이라 운영 서버의 자기 호출이 ECONNRESET으로 끊기면
+ * 빈 배열이 캐시되어 모든 상세 페이지가 404가 됐다.
+ *
+ * 형식이 잘못되면 빈 배열로 숨기지 않고 오류를 던진다.
+ * origin 미설정이면 본문 iframe을 띄울 수 없으므로 빈 배열(엠티 스테이트).
  */
-const fetchIssues = unstable_cache(
-  async (): Promise<AiReportIssue[]> => {
-    if (!REPORT_ORIGIN) return [];
+async function fetchIssues(): Promise<AiReportIssue[]> {
+  if (!REPORT_ORIGIN) return [];
 
-    try {
-      // 캐싱은 이 함수를 감싼 unstable_cache가 담당한다.
-      // 여기서 cache 옵션을 지정하면 캐시 스코프와 충돌한다.
-      const res = await fetch(`${REPORT_ORIGIN}/reports.json`);
-      if (!res.ok) {
-        console.error(`AI 리포트: reports.json 응답 ${res.status}`);
-        return [];
-      }
+  const raw: unknown = reportsJson;
+  const list = Array.isArray(raw)
+    ? raw
+    : (raw as { reports?: unknown } | null)?.reports;
+  if (!Array.isArray(list)) {
+    throw new Error("AI 리포트: reports.json 형식이 배열이 아님");
+  }
 
-      const json = await res.json();
-      const list = Array.isArray(json) ? json : json?.reports;
-      if (!Array.isArray(list)) {
-        console.error("AI 리포트: reports.json 형식이 배열이 아님");
-        return [];
-      }
-
-      return list
-        .map(normalize)
-        .filter((v): v is AiReportIssue => v !== null)
-        .sort((a, b) => b.issue - a.issue);
-    } catch (error) {
-      // 리포트 앱 미배포 또는 일시 장애 — 엠티 스테이트로 폴백
-      console.error("AI 리포트: reports.json 조회 실패", error);
-      return [];
-    }
-  },
-  ["ai-report-issues"],
-  { revalidate: 600, tags: ["ai-report"] },
-);
+  return list
+    .map(normalize)
+    .filter((v): v is AiReportIssue => v !== null)
+    .sort((a, b) => b.issue - a.issue);
+}
 
 /** 발행일이 지난(=공개된) 호만 최신순으로 */
 export async function getPublishedIssues(): Promise<AiReportIssue[]> {

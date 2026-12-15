@@ -59,9 +59,9 @@ Notion 콘텐츠 추가/수정
 
 ## AI 리포트 (ai-report.ts) — Notion 아님
 
-- 목록 소스: `${AI_REPORT_URL}/reports.json` (외부 앱 huddlingclub-report), 본문은 iframe 임베드
-- `unstable_cache` 내부 `fetch`에 cache 옵션 지정 금지 — 캐시 스코프 충돌
-- `AI_REPORT_URL` 미설정/fetch 실패 시 빈 배열 폴백 (엠티 스테이트)
+- 목록 소스: 이 레포의 `public/reports.json`을 `import`해 빌드에 포함 (HTTP 자기 호출 금지 — 운영에서 ECONNRESET으로 끊겨 빈 배열이 캐시되고 상세 404가 났음)
+- 본문: `${AI_REPORT_URL}` + `path`를 iframe 임베드
+- `AI_REPORT_URL` 미설정 시 빈 배열 (엠티 스테이트). reports.json 형식 오류는 빈 배열로 숨기지 않고 throw
 - `draft: true` 또는 미래 `publishedAt`은 `getPublishedIssues`에서 제외
 
 ## Gemini AI (gemini.ts)
